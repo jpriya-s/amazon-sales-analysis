@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "amazon_sales_analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "11f68f22-e2e8-4859-9484-884bbf47df1b"
+  }
+}

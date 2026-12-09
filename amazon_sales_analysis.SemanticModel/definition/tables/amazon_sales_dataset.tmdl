@@ -1,0 +1,246 @@
+table amazon_sales_dataset
+	lineageTag: 608ad290-4b90-467d-94bc-2b47b81d5108
+
+	measure 'Total Sales' =
+			
+			SUM(amazon_sales_dataset[total_revenue])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d3de90f5-17e8-4fca-85d0-0824525ae57e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Quantity' =
+			
+			SUM(amazon_sales_dataset[quantity_sold])
+		formatString: 0
+		lineageTag: aed8a90b-2c4f-41fd-8f2e-5dfe8b29ef1d
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT(amazon_sales_dataset[order_id])
+		formatString: 0
+		lineageTag: 457d373d-a239-48ff-a671-420f3d8ca893
+
+	measure 'Average Order Value' =
+			
+			DIVIDE(
+			    [Total Sales],
+			    [Total Orders],
+			    0
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 98b04d98-4b97-45fb-9b49-78fb3d0c4469
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Average Discount' =
+			
+			AVERAGE(amazon_sales_dataset[discount_percent])
+		lineageTag: 04f9b4c6-0ef5-473f-9504-2d5ca14cecb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Year Sales' =
+			
+			CALCULATE(
+			    [Total Sales],
+			    SAMEPERIODLASTYEAR('date'[Date])
+			)
+		lineageTag: 7cda47cf-309e-483c-a734-2b591eae6215
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Growth %' =
+			
+			DIVIDE(
+			    [Total Sales] - [Previous Year Sales],
+			    [Previous Year Sales],
+			    0
+			)
+		lineageTag: 815db62d-1f20-47d5-940a-2127affea0b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Sales' =
+			
+			TOTALYTD(
+			    [Total Sales],
+			    'date'[Date]
+			)
+		lineageTag: 9462a5a9-6a5c-4f0a-9db4-2e0d0f1521db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Rating' =
+			
+			AVERAGE(product_rating[rating])
+		lineageTag: f5eb2fd8-31eb-4a29-95da-c9b0dbf0a2b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ca423d41-a4c6-4bf2-a723-397325345682
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 451c81a1-6789-4ee8-b906-ac6b9e692247
+		summarizeBy: none
+		sourceColumn: order_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dc946e8-be39-423e-a200-2a89c177eb70
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category
+		dataType: string
+		lineageTag: d3124bf9-5552-4538-bcdd-41398a6c82d6
+		summarizeBy: none
+		sourceColumn: product_category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: d4aeb112-8ede-481d-a454-26dedac66e36
+		summarizeBy: sum
+		sourceColumn: price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_percent
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e373cab-3728-44a3-a1a7-cc55ad372a22
+		summarizeBy: sum
+		sourceColumn: discount_percent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: ff531d98-49f7-4e1f-a166-9cbb0e3c8040
+		summarizeBy: sum
+		sourceColumn: quantity_sold
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_region
+		dataType: string
+		lineageTag: 35f7481e-6322-4ec5-a96a-cd9cd6a9b18c
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 89c013cc-b2a1-4d6d-b051-b37213251c3a
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating
+		dataType: double
+		lineageTag: 083963df-599c-42e0-aaf3-644948027125
+		summarizeBy: sum
+		sourceColumn: rating
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column review_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a7af4db4-5748-4efd-9db6-d0d5005d198c
+		summarizeBy: sum
+		sourceColumn: review_count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column discounted_price
+		dataType: double
+		lineageTag: ba25e650-4bc8-4335-a6d6-84482ea3da49
+		summarizeBy: sum
+		sourceColumn: discounted_price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_revenue
+		dataType: double
+		lineageTag: 460224e8-226e-41c2-b480-591e2d03fcd1
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition amazon_sales_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\thrid\Downloads\amazon_sales_dataset.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"order_date", type date}, {"product_id", Int64.Type}, {"product_category", type text}, {"price", type number}, {"discount_percent", Int64.Type}, {"quantity_sold", Int64.Type}, {"customer_region", type text}, {"payment_method", type text}, {"rating", type number}, {"review_count", Int64.Type}, {"discounted_price", type number}, {"total_revenue", type number}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"order_date", Order.Ascending}, {"product_category", Order.Ascending}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Sorted Rows",{{"order_id", Int64.Type}, {"order_date", type date}})
+				in
+				    #"Changed Type1"
+
+	changedProperty = Name
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

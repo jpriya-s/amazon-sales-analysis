@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 17.204427442835708,
+            "y": 315.01467732874568
+          },
+          "nodeIndex": "product",
+          "nodeLineageTag": "f43687e0-4bc6-4066-b141-9b3e67937519",
+          "size": {
+            "height": 145,
+            "width": 236.79557255716429
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 648,
+            "y": 538.01467732874562
+          },
+          "nodeIndex": "payment",
+          "nodeLineageTag": "8b187939-fdca-4710-a7cc-155bd5743866",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 410.23380790213633,
+            "y": 643.32842368921183
+          },
+          "nodeIndex": "product_rating",
+          "nodeLineageTag": "f84f45b5-8eee-493e-b103-764baadfd9ed",
+          "size": {
+            "height": 167.37564906440355,
+            "width": 199.05534303544619
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 944.19354863778381,
+            "y": 317.10841870068884
+          },
+          "nodeIndex": "region",
+          "nodeLineageTag": "3c011440-340f-4915-a9fb-19e9dea03f8b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 351.04266281791308,
+            "y": 84.3176746761998
+          },
+          "nodeIndex": "amazon_sales_dataset",
+          "nodeLineageTag": "608ad290-4b90-467d-94bc-2b47b81d5108",
+          "size": {
+            "height": 471.92771226560433,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 666.822871586687,
+            "y": 42.794031986236995
+          },
+          "nodeIndex": "date",
+          "nodeLineageTag": "3358fbd2-8b94-4df6-adc5-36f78334afa0",
+          "size": {
+            "height": 197.118478389764,
+            "width": 239.04266281791308
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 71.541695273640443,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

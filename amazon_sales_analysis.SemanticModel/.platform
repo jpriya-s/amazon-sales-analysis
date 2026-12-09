@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "amazon_sales_analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "10f363c0-9724-49d4-a811-b42f784ce5ba"
+  }
+}

@@ -1,0 +1,80 @@
+table date
+	lineageTag: 3358fbd2-8b94-4df6-adc5-36f78334afa0
+
+	column Date
+		formatString: General Date
+		lineageTag: f4837925-8f39-4fed-b002-ffdbfaf69293
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 6f7fb785-1b60-4a0d-b27f-98b65dc5962d
+			defaultHierarchy: LocalDateTable_89592d9b-d00d-45cf-8601-7d18a9aa7429.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('date'[Date])
+		formatString: 0
+		lineageTag: 66eda779-2e4c-4222-8d34-2d75217bfdfe
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('date'[Date])
+		formatString: 0
+		lineageTag: 51b7c33c-d2fa-4e0c-be60-f5e47327447b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT('date'[Date], "MMMM")
+		lineageTag: 80e9ec33-d02d-44d1-86cc-0713471eb43c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q" & FORMAT('date'[Date], "Q")
+		lineageTag: 14adfd7b-bbb9-4bdd-8bf8-d0ecb25f4bea
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Number' = DAY('date'[Date])
+		formatString: 0
+		lineageTag: a8e196b3-4815-4fbf-8017-b6e4547736c0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year' =
+			
+			FORMAT('date'[Date], "MMM yyyy")
+		lineageTag: f5f68dd2-d0b3-44d8-b360-f79ed43002aa
+		summarizeBy: none
+		sortByColumn: 'Year Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Number' =
+			
+			YEAR('date'[Date]) * 100 +
+			MONTH('date'[Date])
+		formatString: 0
+		lineageTag: c0c21cbc-c0d9-459f-91db-f29b1352f9c2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition date = calculated
+		mode: import
+		source =
+				
+				CALENDAR(
+				    MIN(amazon_sales_dataset[order_date]),
+				    MAX(amazon_sales_dataset[order_date])
+				)
+
+	annotation PBI_Id = 76f34ca44edd4e0bbf184a15a76d65ad
+

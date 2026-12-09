@@ -1,0 +1,37 @@
+table product
+	lineageTag: f43687e0-4bc6-4066-b141-9b3e67937519
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d755191-b5db-4c43-92b6-8b6bb29eb634
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category
+		dataType: string
+		lineageTag: 107731e8-4942-45b5-bcd5-c41dc05a4f6c
+		summarizeBy: none
+		sourceColumn: product_category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition product = m
+		mode: import
+		source =
+				let
+				    Source = amazon_sales_dataset,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"order_id", "order_date", "price", "discount_percent", "quantity_sold", "customer_region", "payment_method", "rating", "review_count", "discounted_price", "total_revenue"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"product_id"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Duplicates", {"product_id"})
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

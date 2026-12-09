@@ -1,0 +1,25 @@
+table region
+	lineageTag: 3c011440-340f-4915-a9fb-19e9dea03f8b
+
+	column customer_region
+		dataType: string
+		lineageTag: b65827b0-682a-42b1-b35a-dee8279e9b30
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition region = m
+		mode: import
+		source =
+				let
+				    Source = amazon_sales_dataset,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"order_id", "order_date", "product_id", "product_category", "price", "discount_percent", "quantity_sold", "payment_method", "rating", "review_count", "discounted_price", "total_revenue"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

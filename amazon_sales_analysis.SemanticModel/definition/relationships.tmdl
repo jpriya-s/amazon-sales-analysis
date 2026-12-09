@@ -1,0 +1,25 @@
+relationship AutoDetected_ce5f240c-4626-40de-84f8-845c8d7a6921
+	fromColumn: amazon_sales_dataset.product_id
+	toColumn: product.product_id
+
+relationship AutoDetected_686e154d-7c9a-4d82-a760-4b7918325a22
+	fromColumn: amazon_sales_dataset.customer_region
+	toColumn: region.customer_region
+
+relationship AutoDetected_92239da4-02f9-461d-8618-f2433451469c
+	fromColumn: amazon_sales_dataset.payment_method
+	toColumn: payment.payment_method
+
+relationship 6f7fb785-1b60-4a0d-b27f-98b65dc5962d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: date.Date
+	toColumn: LocalDateTable_89592d9b-d00d-45cf-8601-7d18a9aa7429.Date
+
+relationship 3a61ebbe-570f-eba8-9045-af62c6eb5d2b
+	fromColumn: amazon_sales_dataset.order_date
+	toColumn: date.Date
+
+relationship 4b3cb32b-35c5-9d9f-f4d3-3c10200e8476
+	fromColumn: amazon_sales_dataset.product_id
+	toColumn: product_rating.product_id
+

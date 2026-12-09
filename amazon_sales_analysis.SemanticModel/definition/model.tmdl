@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["amazon_sales_dataset","product","product_rating","region","payment"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table amazon_sales_dataset
+ref table DateTableTemplate_b4530b93-2013-4aa1-9a98-c17f4168d3d4
+ref table product
+ref table product_rating
+ref table region
+ref table payment
+ref table date
+ref table LocalDateTable_89592d9b-d00d-45cf-8601-7d18a9aa7429
+
+ref cultureInfo en-US
+

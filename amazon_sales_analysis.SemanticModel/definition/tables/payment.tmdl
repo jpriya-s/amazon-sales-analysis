@@ -1,0 +1,25 @@
+table payment
+	lineageTag: 8b187939-fdca-4710-a7cc-155bd5743866
+
+	column payment_method
+		dataType: string
+		lineageTag: 3a6426f3-9336-49aa-ab03-d4ea2ffb2363
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition payment = m
+		mode: import
+		source =
+				let
+				    Source = amazon_sales_dataset,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"order_id", "order_date", "product_id", "product_category", "price", "discount_percent", "quantity_sold", "customer_region", "rating", "review_count", "discounted_price", "total_revenue"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
